@@ -47,6 +47,8 @@ kotlin {
             implementation(libs.russhwolf.multiplatformSettings)
 
             implementation(libs.kotlinx.datetime)
+
+            implementation(libs.ktor.client.websockets)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

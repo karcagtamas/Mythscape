@@ -34,6 +34,7 @@ dependencies {
     implementation(libs.ktor.server.auth.jwt)
     implementation(libs.ktor.server.request.validation)
     implementation(libs.ktor.server.cors)
+    implementation(libs.ktor.server.websockets)
     implementation(libs.ktor.certificates)
 
     implementation(libs.exposed.core)
@@ -47,6 +48,12 @@ dependencies {
 
     implementation(libs.koin.ktor)
     implementation(libs.koin.logger)
+
+    implementation(libs.lsp4j)
+    implementation(libs.kotlinx.coroutines.jdk8)
+    implementation(libs.kotlin.scripting.jvm)
+    implementation(libs.kotlin.scripting.jvm.host)
+    implementation(libs.kotlin.scripting.dependencies)
 
     testImplementation(libs.ktor.server.testHost)
     testImplementation(libs.kotlin.testJunit)

@@ -52,6 +52,7 @@ fun Application.mainModule() {
     registry.registerAll(this)
     loadKoinModules(registry.modules())
 
+    configureWebsockets()
     configureDatabases()
 
     val allowedClient = environment.config.getStringProperty(ConfigKey.CORS_CLIENT, "localhost")

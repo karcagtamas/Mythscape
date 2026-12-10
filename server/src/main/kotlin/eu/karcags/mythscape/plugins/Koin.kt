@@ -2,6 +2,7 @@ package eu.karcags.mythscape.plugins
 
 import eu.karcags.mythscape.modules.application.ApplicationModule
 import eu.karcags.mythscape.modules.campaign.CampaignModule
+import eu.karcags.mythscape.modules.lsp.LspModule
 import eu.karcags.mythscape.modules.note.NoteModule
 import eu.karcags.mythscape.modules.notedsl.NoteDslModule
 import eu.karcags.mythscape.utils.ModuleRegistry
@@ -17,7 +18,8 @@ val appModule = module {
                 ApplicationModule(),
                 CampaignModule(),
                 NoteModule(),
-                NoteDslModule()
+                NoteDslModule(),
+                LspModule(),
             )
         )
     }
