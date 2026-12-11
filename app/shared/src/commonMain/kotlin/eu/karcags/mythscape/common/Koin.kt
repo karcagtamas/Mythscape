@@ -1,5 +1,6 @@
 package eu.karcags.mythscape.common
 
+import eu.karcags.mythscape.lsp.MythscapeLspClient
 import eu.karcags.mythscape.network.*
 import eu.karcags.mythscape.viewmodel.*
 import eu.karcags.mythscape.viewmodel.calendar.AgendaViewModel
@@ -21,6 +22,8 @@ val appModule = module {
     single { SessionManager() }
 
     single { HttpClientFactory.create(get(), get()) }
+
+    single { MythscapeLspClient(get()) }
 
     single { AuthRepository(get()) }
     single { CampaignRepository(get()) }

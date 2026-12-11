@@ -7,6 +7,7 @@ import io.ktor.client.plugins.DefaultRequest
 import io.ktor.client.plugins.HttpSend
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.plugin
+import io.ktor.client.plugins.websocket.WebSockets
 import io.ktor.client.request.accept
 import io.ktor.client.request.header
 import io.ktor.http.ContentType
@@ -19,6 +20,8 @@ import kotlinx.serialization.json.Json
 object HttpClientFactory {
     fun create(config: NetworkConfig, sessionManager: SessionManager): HttpClient {
         val client = HttpClient(CIO) {
+            install(WebSockets)
+
             install(ContentNegotiation) {
                 json(Json {
                     ignoreUnknownKeys = true
