@@ -30,6 +30,7 @@ val appModule = module {
     single { UserRepository(get()) }
     single { SessionRepository(get()) }
     single { NoteDslRepository(get()) }
+    single { NoteRepository(get()) }
 
     viewModelOf(::AppViewModel)
     viewModelOf(::AuthViewModel)

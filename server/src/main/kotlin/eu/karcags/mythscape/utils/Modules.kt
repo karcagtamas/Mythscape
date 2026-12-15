@@ -15,6 +15,8 @@ interface AppModule {
 
     fun Route.protectedRoutes()
 
+    fun Route.websocketRoutes() = run { }
+
     fun module(): Module
 }
 
@@ -38,6 +40,13 @@ class ModuleRegistry(private val modules: List<AppModule>) {
         modules.forEach { module ->
             application.log.info("Applying ${module::class.simpleName} protected routes")
             module.run { protectedRoutes() }
+        }
+    }
+
+    fun Route.websocketRoutes() {
+        modules.forEach { module ->
+            application.log.info("Applying ${module::class.simpleName} websocket routes")
+            module.run { websocketRoutes() }
         }
     }
 

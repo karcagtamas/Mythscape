@@ -13,4 +13,10 @@ data class NoteTreeDTO(val key: Key, val name: String, val children: List<NoteTr
             NOTE,
         }
     }
+
+    val isFolder: Boolean
+        get() = key.type == Key.Type.FOLDER
+
+    val isNote: Boolean
+        get() = key.type == Key.Type.NOTE
 }

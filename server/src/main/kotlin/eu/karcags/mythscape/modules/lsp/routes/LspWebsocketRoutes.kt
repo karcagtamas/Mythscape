@@ -18,7 +18,7 @@ import java.io.OutputStream
 import java.io.PipedInputStream
 import java.io.PipedOutputStream
 
-fun Route.lspRoutes() {
+fun Route.lspWebsocketRoutes() {
     webSocket("/lsp") {
         val streams = withContext(Dispatchers.IO) { createPipedStreams() }
 

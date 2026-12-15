@@ -67,8 +67,9 @@ class MythscapeLspClient(private val httpClient: HttpClient) {
                         }
                     }
                 }
-            } catch (_: Exception) {
+            } catch (e: Exception) {
                 // Connection closed or failed
+                println("LSP WebSocket connection error: ${e.message}")
             } finally {
                 session = null
                 _isConnected.value = false

@@ -12,6 +12,10 @@ fun Application.configureRouting(registry: ModuleRegistry) {
         swaggerUI(path = "openapi")
         openAPI(path = "openapi")
 
+        registry.run {
+            websocketRoutes()
+        }
+
         route("/api") {
             registry.run {
                 openRoutesForAll()

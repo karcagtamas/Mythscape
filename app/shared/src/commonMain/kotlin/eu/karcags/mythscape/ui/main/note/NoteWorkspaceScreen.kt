@@ -37,6 +37,7 @@ import eu.karcags.mythscape.data.note.NoteWorkspaceItem
 import eu.karcags.mythscape.ui.components.common.HorizontalLine
 import eu.karcags.mythscape.ui.components.common.Page
 import eu.karcags.mythscape.ui.components.common.VerticalLine
+import eu.karcags.mythscape.ui.components.main.note.NoteTreeSidebar
 import eu.karcags.mythscape.viewmodel.note.NoteWorkspaceViewModel
 import mythscape.app.shared.generated.resources.Res
 import mythscape.app.shared.generated.resources.ic_add_24
@@ -62,7 +63,20 @@ fun NoteWorkspaceScreen(
                 .fillMaxSize(),
         ) {
             if (state.isSidebarVisible) {
-                Box(
+                NoteTreeSidebar(
+                    nodes = state.tree,
+                    selectedNoteId = state.activeNoteId,
+                    onSelectNote = { node ->
+                        if (node.isNote) {
+                            val existing = state.items.filterIsInstance<NoteWorkspaceItem.Note>()
+                                .find { it.id == node.key.id }
+                            if (existing != null) {
+                                viewModel.openNote(existing)
+                            }
+                        }
+                    },
+                    onCreateNote = viewModel::createNewDraftTab,
+                    onCreateFolder = {},
                     modifier = Modifier
                         .width(260.dp)
                         .fillMaxHeight(),
@@ -88,10 +102,15 @@ fun NoteWorkspaceScreen(
                 if (activeTab != null) {
                     key(activeTab.noteId) {
                         NoteEditorScreen(
+                            campaignId = campaignId,
                             tab = activeTab,
                             tags = tags,
+                            tree = state.tree,
                             onDraftChanged = { title, content, tagId ->
                                 viewModel.syncTabDraft(activeTab.noteId, title, tagId, content)
+                            },
+                            onNoteCreated = { oldId, newId, title, content ->
+                                viewModel.promoteDraftTab(oldId, newId, title, content)
                             },
                             onNavigateToNote = { targetNoteId ->
                                 val existing = state.items.filterIsInstance<NoteWorkspaceItem.Note>()
@@ -99,7 +118,10 @@ fun NoteWorkspaceScreen(
                                 if (existing != null) {
                                     viewModel.openNote(existing)
                                 }
-                            }
+                            },
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxWidth(),
                         )
                     }
                 } else {
